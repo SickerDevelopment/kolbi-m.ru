@@ -1,6 +1,6 @@
 <?php
 
-namespace Controllers;
+namespace Core\Controller;
 
 use stdClass;
 use Twig\Environment;

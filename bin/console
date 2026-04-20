@@ -1,19 +1,34 @@
 <?php
+# ####################################################################### #
 #
+#   NightWatch Web - IyaCore
+#   (C) 2008 - 2026 NightWatch Team
 #
-#
-#
-#
+# ####################################################################### #
 
-if(!file_exists(__DIR__ . "/../vendor/autoload.php") && !file_exists(__DIR__ . "/../config.php"))
-{
-    http_response_code(503);
-    echo "Not installed";
-    return;
-}
-$autoload = include __DIR__ . "/../vendor/autoload.php";
-$config = require __DIR__ . "/../config.php";
-$composer = json_decode(file_get_contents(__DIR__ . "/../composer.json"), true);
-$npm = json_decode(file_get_contents(__DIR__ . "/../package.json"), true);
+#region require
+$autoload = require __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "vendor" . DIRECTORY_SEPARATOR . "autoload.php";
+$config   = require __DIR__ . DIRECTORY_SEPARATOR . ".." . DIRECTORY_SEPARATOR . "config.php";
+#endregion require
 
-?>
+#region Usings
+use Symfony\Component\Console\Application;
+use Symfony\Component\Console\ConsoleEvents;
+use Symfony\Component\Console\Event\ConsoleCommandEvent;
+use Symfony\Component\EventDispatcher\EventDispatcher;
+use bin\Commands\DBUpdate;
+#endregion Usings
+
+$dispatcher = new EventDispatcher();
+$dispatcher->addListener(
+    ConsoleEvents::COMMAND,
+    function (ConsoleCommandEvent $event): void {
+        $input = $event->getInput();
+        $output = $event->getOutput();
+    }
+);
+
+$application = new Application("kolbi-m Console", "0.0.1");
+$application->addCommand(new DBUpdate($config));
+$application->setDispatcher($dispatcher);
+$application->run();

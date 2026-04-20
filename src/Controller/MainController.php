@@ -1,6 +1,6 @@
 <?php
 
-namespace Controllers;
+namespace Core\Controller;
 
 class MainController extends RootController
 {
