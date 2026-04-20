@@ -1,0 +1,37 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.exclude": {
+            "**/.git": true,
+            "**/node_modules": true,
+            "**/vendor": true,
+            "**/.idea": true,
+            "**/*.log": true
+        },
+        "search.exclude": {
+            "**/node_modules": true,
+            "**/vendor": true,
+            "**/upload": true,
+            "**/temp": true
+        },
+        "files.watcherExclude": {
+            "**/node_modules/**": true,
+            "**/vendor/**": true,
+            "**/upload/**": true,
+            "**/temp/**": true
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "junstyle.php-cs-fixer",
+            "DEVSENSE.phptools-vscode",
+            "bradlc.vscode-tailwindcss",
+            "alpinejs.alpinejs-vscode",
+            "esbenp.prettier-vscode"
+        ]
+    }
+}
