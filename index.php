@@ -73,7 +73,7 @@ try {
     [$class, $method] = explode("::", $route["_controller"]);
     $instance = new $class(
         $config,
-        $databases,
+        $database,
         $twig
     );
     $instance->{$method}($route);

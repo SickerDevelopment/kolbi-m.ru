@@ -13,7 +13,7 @@ abstract class RootController
     public array $headers = [];
     function __construct(
         protected stdClass &$config,
-        protected stdClass &$databases,
+        protected stdClass &$database,
         protected Environment &$twig
     ) {}
 
