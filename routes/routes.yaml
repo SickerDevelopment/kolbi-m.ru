@@ -1,3 +1,9 @@
 home:
   path: /
   controller: Core\Controller\MainController::main
+admin:
+  path: /admin
+  controller: Core\Controller\AdminController::main
+admin_login:
+  path: /admin/login
+  controller: Core\Controller\AdminController::login

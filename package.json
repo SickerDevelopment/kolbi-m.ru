@@ -1,24 +1,29 @@
 {
-    "name": "kolbi-m.ru",
-    "version": "1.0.0",
-    "description": "",
-    "main": "index.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/SickerDevelopment/kolbi-m.ru.git"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "type": "commonjs",
-    "bugs": {
-        "url": "https://github.com/SickerDevelopment/kolbi-m.ru/issues"
-    },
-    "homepage": "https://github.com/SickerDevelopment/kolbi-m.ru#readme",
-    "devDependencies": {
-        "@tailwindcss/cli": "^4.2.2"
-    }
+  "name": "kolbi-m.ru",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:global": "npx @tailwindcss/cli -i ./tailwind/global.css -o ./public/css/global.css --minify --map",
+    "watch:global": "npx @tailwindcss/cli -i ./tailwind/global.css -o ./public/css/global.css --minify --watch --map",
+    "build:admin": "npx @tailwindcss/cli -i ./tailwind/admin.css -o ./public/css/admin.css --minify --map",
+    "watch:admin": "npx @tailwindcss/cli -i ./tailwind/admin.css -o ./public/css/admin.css --minify --watch --map",
+    "build:admin:login": "npx @tailwindcss/cli -i ./tailwind/admin_login.css -o ./public/css/admin_login.css --minify --map",
+    "watch:admin:login": "npx @tailwindcss/cli -i ./tailwind/admin_login.css -o ./public/css/admin_login.css --minify --watch --map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SickerDevelopment/kolbi-m.ru.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SickerDevelopment/kolbi-m.ru/issues"
+  },
+  "homepage": "https://github.com/SickerDevelopment/kolbi-m.ru#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2"
+  }
 }

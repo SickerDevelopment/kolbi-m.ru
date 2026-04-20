@@ -1,0 +1,32 @@
+@reference "./admin.css";
+
+body.admin-login
+{
+    @apply min-w-screen min-h-screen bg-gray-800 flex flex-row;
+    &> form.left
+    {
+        @apply flex-1 min-h-screen;
+        background-color: rgba(0, 0, 0, 0.25);
+    }
+    & > div.right {
+        @apply flex-1 min-h-screen flex items-center justify-center;
+        /*background-image: url("../images/logo.png");*/
+        /*background-size: 392px;*/
+        /*background-position: top 20px center;*/
+        /*background-repeat: no-repeat;*/
+        & > div.title
+        {
+            @apply flex flex-col uppercase text-white items-center justify-center rounded p-10;
+            user-select: none;
+            border: 2px solid white;
+            & > h1
+            {
+                @apply text-3xl mb-4 text-red-600;
+            }
+            & > span
+            {
+                @apply text-base;
+            }
+        }
+    }
+}

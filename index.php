@@ -14,6 +14,12 @@ $autoload = include __DIR__ . "/vendor/autoload.php";
 $config = require __DIR__ . "/config.php";
 $composer = json_decode(file_get_contents(__DIR__ . "/composer.json"), true);
 $npm = json_decode(file_get_contents(__DIR__ . "/package.json"), true);
+$meta = json_decode(file_get_contents(__DIR__ . "/config.json"), true);
+if ($config->system->debug) {
+    ini_set("display_errors", 1);
+    ini_set("display_startup_errors", 1);
+    error_reporting(E_ALL);
+}
 
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
@@ -45,6 +51,8 @@ $twig = new Environment(
 );
 $twig->addExtension(new \Twig\Extension\DebugExtension());
 
+$twig->addGlobal("meta", $meta);
+
 $routes_loader = new YamlFileLoader(new FileLocator(__DIR__ . DIRECTORY_SEPARATOR . "routes"));
 $routes = $routes_loader->load("routes.yaml");
 
@@ -56,7 +64,7 @@ $matcher = new UrlMatcher($routes, $context);
 $database = new stdClass;
 try {
     $database->connection = new Connection("mysql:host={$config->database->host};dbname={$config->database->base}", $config->database->user, $config->database->pass);
-    $database->storage = new FileStorage(__DIR__ . DIRECTORY_SEPARATOR . "database_cache");
+    $database->storage = new FileStorage(__DIR__ . DIRECTORY_SEPARATOR . "dbc");
     $database->structure = new Structure($database->connection, $database->storage);
     $database->conventions = new DiscoveredConventions($database->structure);
     $database->explorer = new Explorer($database->connection, $database->structure, $database->conventions, $database->storage);

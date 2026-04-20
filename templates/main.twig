@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru" class="app">
+	<head class="app-head">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{{ meta.name }}
+			|
+			{{ title }}</title>
+
+		<meta name="keywords" content="{{ meta.keywords }}">
+		<meta name="description" content="{{ meta.description }}">
+		<link rel="stylesheet" href="/public/css/global.css">
+		{% for style in styles %}
+			<link rel="stylesheet" href="/public/css/{{ style }}">
+		{% endfor %}
+	</head>
+	<body class="app-body">
+		{{ include file }}
+
+	</body>
+</html>

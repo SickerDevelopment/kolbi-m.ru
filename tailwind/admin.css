@@ -1,1 +1,7 @@
 @reference "./global.css";
+
+body.app-body
+{
+    @apply min-w-screen min-h-screen;
+    overflow: hidden;
+}
