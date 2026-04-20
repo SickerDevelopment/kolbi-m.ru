@@ -1,0 +1,167 @@
+# ===================================================================
+# .gitattributes
+# Luxury Edition
+# ===================================================================
+
+# ===================================================================
+# LINE ENDINGS (LF для всех, кроме Windows-специфичных)
+# ===================================================================
+* text=auto eol=lf
+
+# Windows batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Windows scripts
+*.ps1 text eol=crlf
+
+# ===================================================================
+# SOURCE CODE
+# ===================================================================
+# PHP
+*.php text diff=php
+*.php3 text diff=php
+*.php4 text diff=php
+*.php5 text diff=php
+*.phtml text diff=php
+
+# JavaScript
+*.js text
+*.mjs text
+*.cjs text
+
+# TypeScript
+*.ts text
+*.tsx text
+*.d.ts text
+
+# CSS/SCSS
+*.css text
+*.scss text
+*.sass text
+*.less text
+
+# HTML/Twig
+*.html text
+*.htm text
+*.twig text
+
+# XML/JSON/YAML
+*.xml text
+*.json text
+*.jsonld text
+*.yml text
+*.yaml text
+
+# SQL
+*.sql text diff=sql
+
+# ===================================================================
+# MARKDOWN & DOCUMENTATION
+# ===================================================================
+*.md text
+*.markdown text
+*.rst text
+*.txt text
+LICENSE text
+COPYING text
+CHANGELOG text
+README text
+README.md text
+CONTRIBUTING text
+
+# ===================================================================
+# CONFIGURATION FILES
+# ===================================================================
+.editorconfig text
+.gitignore text
+.gitattributes text
+.htaccess text
+web.config text
+nginx.conf text
+Dockerfile text
+docker-compose*.yml text
+Makefile text
+*.ini text
+*.conf text
+
+# ===================================================================
+# SHELL SCRIPTS
+# ===================================================================
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+*.fish text eol=lf
+bin/* text eol=lf
+script/* text eol=lf
+
+# ===================================================================
+# IMAGES (binary)
+# ===================================================================
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.svg text
+*.ico binary
+*.bmp binary
+*.tiff binary
+*.psd binary
+*.ai binary
+*.eps binary
+
+# ===================================================================
+# FONTS (binary)
+# ===================================================================
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+
+# ===================================================================
+# ARCHIVES (binary)
+# ===================================================================
+*.zip binary
+*.tar binary
+*.gz binary
+*.rar binary
+*.7z binary
+*.bz2 binary
+*.xz binary
+
+# ===================================================================
+# VENDOR & NODE_MODULES (не отслеживаем)
+# ===================================================================
+/vendor/ export-ignore
+/node_modules/ export-ignore
+
+# ===================================================================
+# BUILD ARTIFACTS (не отслеживаем)
+# ===================================================================
+/public/build/ export-ignore
+/dist/ export-ignore
+/var/cache/ export-ignore
+/var/logs/ export-ignore
+
+# ===================================================================
+# GIT ATTRIBUTES (сам файл)
+# ===================================================================
+.gitattributes text
+.gitignore text
+
+# ===================================================================
+# CUSTOM DIFF FOR PHP
+# ===================================================================
+*.php diff=php
+
+# ===================================================================
+# MERGE STRATEGIES
+# ===================================================================
+# Для JSON файлов используем union merge
+*.json merge=union
+
+# Для package.json - наш драйвер
+package.json merge-driver=union
+composer.json merge-driver=union

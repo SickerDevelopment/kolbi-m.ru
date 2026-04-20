@@ -1,0 +1,157 @@
+# ===================================================================
+# DEPENDENCIES
+# ===================================================================
+/vendor/
+/node_modules/
+/composer.lock
+/package-lock.json
+/yarn.lock
+/pnpm-lock.yaml
+
+# ===================================================================
+# BUILD & CACHE
+# ===================================================================
+# PHP Cache
+/var/cache/*
+!/var/cache/.gitkeep
+/var/logs/*
+!/var/logs/.gitkeep
+*.cache
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# Node/Vite Build
+public/build/
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Twig Cache
+templates/cache/*
+!/templates/cache/.gitkeep
+
+# ===================================================================
+# IDE & EDITORS
+# ===================================================================
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.project
+.classpath
+.cproject
+*.sublime-*
+
+# ===================================================================
+# ENVIRONMENT & SECRETS
+# ===================================================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.pem
+*.key
+*.crt
+secrets/
+config/local.php
+config/parameters.local.yml
+
+# ===================================================================
+# UPLOADS & USER DATA
+# ===================================================================
+public/uploads/*
+!/public/uploads/.gitkeep
+public/assets/user/*
+!/public/assets/user/.gitkeep
+storage/app/*
+!/storage/app/.gitkeep
+
+# ===================================================================
+# DATABASE
+# ===================================================================
+*.sql
+!.sql
+database/backups/
+database/dumps/
+*.sqlite
+*.sqlite3
+
+
+# Логи сервера
+logs/
+*.log
+!composer.log
+
+# Кэш базы данных
+cache/
+DBCache/
+
+# ===================================================================
+# OS & TEMP
+# ===================================================================
+# Windows
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# MacOS
+.AppleDouble
+.LSOverride
+._*
+.fseventsd
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.fuse_hidden*
+.trash-*
+.nfs*
+
+# ===================================================================
+# DOCUMENTATION (опционально)
+# ===================================================================
+# docs/_build/
+# README.md.bak
+
+# ===================================================================
+# TESTS & COVERAGE
+# ===================================================================
+coverage/
+.phpunit/
+*.coverage
+.php_cs
+.php_cs.dist
+.php-cs-fixer.php.bak
+
+# ===================================================================
+# COMPOSER (опционально - если хочешь коммитить lock)
+# ===================================================================
+# composer.lock <- раскомментируй если НЕ хочешь коммитить
+
+# ===================================================================
+# NPM (опционально)
+# ===================================================================
+# package-lock.json <- раскомментируй если НЕ хочешь коммитить
+
+# ===================================================================
+# KEEP FILES (создай пустые файлы для git)
+# ===================================================================
+# Создай эти файлы чтобы git отслеживал папки:
+# touch var/cache/.gitkeep
+# touch var/logs/.gitkeep
+# touch public/uploads/.gitkeep
+# touch templates/cache/.gitkeep
+
+config.php

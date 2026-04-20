@@ -1,0 +1,26 @@
+{
+  "name": "kolbi-m/site",
+  "type": "project",
+  "authors": [
+    {
+      "name": "Andrey Sicker Nikolskiy",
+      "email": "seventimelab@gmail.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Core\\": "./src/"
+    }
+  },
+  "minimum-stability": "stable",
+  "require": {
+    "symfony/routing": "^8.0",
+    "symfony/http-foundation": "^8.0",
+    "symfony/config": "^8.0",
+    "twig/twig": "^3.24",
+    "symfony/yaml": "^8.0",
+    "nette/database": "^3.2",
+    "symfony/console": "^8.0",
+    "symfony/event-dispatcher": "^8.0"
+  }
+}

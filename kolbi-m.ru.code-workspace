@@ -1,0 +1,91 @@
+{
+	"folders": [
+		{
+			"name": "kolbi-m.ru",
+			"path": "./"
+		}
+	],
+	"settings": {
+		// === Глобальные настройки ===
+        "editor.fontSize": 14,
+        "editor.fontFamily": "'Fira Code', 'Cascadia Code', 'Consolas', 'Courier New', monospace",
+        "editor.fontLigatures": true,
+        "editor.lineHeight": 1.5,
+		"editor.tabSize": 4,
+		"editor.insertSpaces": true,
+		"editor.detectIndentation": false,
+		"editor.formatOnSave": true,
+		//"editor.defaultFormatter": "esbenp.prettier-vscode",
+		//"editor.rulers": [100],
+
+		// === HTML & EMMET ===
+		"emmet.triggerExpansionOnTab": true,
+		"emmet.includeLanguages": {
+			"html": "html",
+			"twig": "html"  // <-- Emmet работает внутри Twig
+		},
+
+		// === TWIG ===
+		"files.associations": {
+			"*.twig": "twig"
+		},
+		"[twig]": {
+			//"editor.defaultFormatter": "whatwedo.twig", // Форматтер специфично для Twig
+			//"editor.rulers": [120] // Чуть шире для шаблонов
+		},
+
+		// === TAILWIND ===
+		"tailwindCSS.includeLanguages": {
+			"html": "html",
+			"javascript": "javascript",
+			"twig": "html" // <-- Подсвечивает классы Tailwind в .twig
+		},
+		"tailwindCSS.emmetCompletions": true,
+
+		// === ФАЙЛЫ ===
+		"files.exclude": {
+			"**/.git": true,
+			"**/.svn": true,
+			"**/.hg": true,
+			"**/node_modules": true,
+			"**/.DS_Store": true
+		},
+		"files.autoSave": "afterDelay",
+		"files.autoSaveDelay": 1000
+	},
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "My Task",
+                "command": "echo hello",
+                "type": "shell",
+                "args": [],
+                "problemMatcher": [
+                    "$tsc"
+                ],
+                "presentation": {
+                    "reveal": "always"
+                },
+                "group": "build"
+            }
+        ]
+    },
+	"extensions": {
+		"recommendations": [
+			// Twig
+			"whatwedo.twig",          // Подсветка и сниппеты для Twig
+			
+			// Tailwind
+			"bradlc.vscode-tailwindcss", // IntelliSense для классов
+			
+			// Форматирование
+			"esbenp.prettier-vscode",    // Prettier
+			"mblode.twig-language-2",    // Улучшенная проверка синтаксиса Twig
+			
+			// Инструменты
+			"ms-vscode.live-server",     // Локальный сервер
+			"ecmel.vscode-html-css"      // Подсветка CSS классов в HTML
+		]
+	}
+}

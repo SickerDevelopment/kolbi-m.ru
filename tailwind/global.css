@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@source "../templates/";
+
+*
+{
+    outline: none;
+}
+
+html,
+body
+{
+    overflow-x: hidden;
+
+}

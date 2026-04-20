@@ -1,0 +1,38 @@
+server {
+    listen 80;
+    server_name kolbi-m.ru www.kolbi-m.ru;
+
+    # Корень сайта — это папка, где лежит index.php
+    root /var/www/kolbi-m.ru; 
+    index index.php index.html;
+
+    # 1. Удаляем последний слеш
+    rewrite ^/(.*)/$ /$1 permanent;
+
+    # 2. Кеширование статики (1 неделя)
+    location ~* \.(css|js|png|jpg|jpeg|gif|ico|svg|webp)$ {
+        expires 1w;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # 3. Доступ к папкам /public и /upload напрямую
+    # Nginx по умолчанию отдает статику, если файл существует (try_files ниже)
+    # НО! Важно запретить выполнение PHP в папке загрузок
+    location ~* ^/upload/.*\.(php|phtml|php5)$ {
+        deny all;
+    }
+
+    # 4. Роутинг: все запросы на index.php
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # Обработка PHP
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php-fpm.sock; # Или 127.0.0.1:9000
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}

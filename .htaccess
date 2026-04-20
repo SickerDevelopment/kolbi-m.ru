@@ -1,0 +1,37 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Удаляем последний слеш (например /page/ -> /page)
+  # Если это не реальная папка
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} (.+)/$
+  RewriteRule ^ %1 [L,R=301]
+
+  # 2. Если запрос идет к реальному файлу или папке (в т.ч. /public, /upload)
+  # то отдаем его как есть, не запуская PHP
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 3. ВСЕ остальные запросы перенаправляем на index.php в корне
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# 4. Кеширование статики (1 неделя)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType image/gif "access plus 1 week"
+</IfModule>
+
+# Безопасность: запрещаем листинг папок и доступ к скрытым файлам
+Options -Indexes
+<FilesMatch "^\.">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
